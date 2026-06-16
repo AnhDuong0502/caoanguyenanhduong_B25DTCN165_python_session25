@@ -49,33 +49,33 @@ class BankAccount:
 
         self.__balance -= total_amount
         return True
-def display_info(self):
-    data = [
-        ["Ngân hàng", BankAccount.bank_name],
-        ["Số tài khoản", self.account_number],
-        ["Tên chủ tài khoản", self.account_name],
-        ["Số dư hiện tại", f"{self.balance:,} VND"],
-        ["Phí giao dịch", f"{BankAccount.transaction_fee:,} VND"]
-    ]
-
-    print(
-        tabulate(
-            data,
-            headers=["Thông tin", "Giá trị"],
-            tablefmt="fancy_grid"
+    def display_info(self):
+        data = [
+            ["Ngân hàng", BankAccount.bank_name],
+            ["Số tài khoản", self.account_number],
+            ["Tên chủ tài khoản", self.account_name],
+            ["Số dư hiện tại", f"{self.balance:,} VND"],
+            ["Phí giao dịch", f"{BankAccount.transaction_fee:,} VND"]
+        ]
+    
+        print(
+            tabulate(
+                data,
+                headers=["Thông tin", "Giá trị"],
+                tablefmt="fancy_grid"
+            )
         )
-    )
-    @classmethod
-    def update_transaction_fee(cls, new_fee):
-        cls.transaction_fee = new_fee
-
-    @staticmethod
-    def validate_account_number(account_number):
-        return (
-            account_number.isdigit()
-            and len(account_number) == 10
-        )
-
+        @classmethod
+        def update_transaction_fee(cls, new_fee):
+            cls.transaction_fee = new_fee
+    
+        @staticmethod
+        def validate_account_number(account_number):
+            return (
+                account_number.isdigit()
+                and len(account_number) == 10
+            )
+    
 
 current_account = None
 
